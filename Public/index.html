@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerdantKart — Sustainable & Eco-Friendly Storefront</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-badge">VK</span>
+        <div>
+          <h1>VerdantKart</h1>
+          <p class="tagline">Mindful Goods for Everyday Living</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#impact">Impact</a>
+        <a href="#journal">Eco Journal</a>
+        <a href="#account">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="openCartBtn" class="btn btn-primary">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Zero-Plastic Packaging • Verified Makers</span>
+        <h2>Shop Everyday Essentials That Respect the Planet</h2>
+        <p>Discover durable bamboo homeware, recycled textiles, compostable stationery, and refillable daily care curated for low environmental impact.</p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary">Explore Catalog</a>
+          <a href="#impact" class="btn btn-secondary">See Impact Tracker</a>
+        </div>
+      </div>
+      <div class="impact-card" id="impact">
+        <h3>Community Sustainability Impact</h3>
+        <div class="stats-row">
+          <div class="stat">
+            <strong id="plasticSavedStat">14,820 g</strong>
+            <span>Single-Use Plastic Avoided</span>
+          </div>
+          <div class="stat">
+            <strong id="carbonOffsetStat">312 kg</strong>
+            <span>CO2e Offset via Low-Waste Shipping</span>
+          </div>
+        </div>
+        <p class="small-note">Updates dynamically as items are added to your bag or orders are placed.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section" id="catalog">
+    <div class="section-head">
+      <div>
+        <h2>Eco-Friendly Product Catalog</h2>
+        <p>Filter by sustainability category or search by material and item name.</p>
+      </div>
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Search bamboo, tote, notebook..." aria-label="Search products" />
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Bamboo & Kitchen">Bamboo & Kitchen</option>
+          <option value="Recycled Goods">Recycled Goods</option>
+          <option value="Sustainable Stationery">Sustainable Stationery</option>
+          <option value="Home & Self-Care">Home & Self-Care</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="eco-desc">Highest Eco Score</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <section class="section alt-band" id="journal">
+    <div class="container">
+      <h2>Eco Journal & Verified Reviews</h2>
+      <div class="two-col">
+        <article class="info-card">
+          <span class="tag">Eco Guide</span>
+          <h3>Why FSC-Certified Bamboo & Seed Paper Matter</h3>
+          <p>Fast-growing bamboo regenerates without replanting or heavy irrigation, while post-consumer cotton and seed-embedded paper replace virgin pulp and plastic lamination.</p>
+          <p class="meta-line">Published by VerdantKart Sustainability Desk • 4 min read</p>
+        </article>
+        <article class="info-card">
+          <span class="tag">Buyer Reviews & Newsletter</span>
+          <h3>Recent Verified Feedback</h3>
+          <ul class="review-list" id="reviewList">
+            <li><strong>Ananya R. (4.9/5):</strong> "The recycled canvas tote holds groceries effortlessly and arrived in paper wrap."</li>
+            <li><strong>Rohan M. (4.8/5):</strong> "Bamboo cutlery set feels sturdy and looks great on our dining table."</li>
+          </ul>
+          <form id="newsletterForm" class="inline-form">
+            <input type="email" id="newsletterEmail" placeholder="Enter email for eco tips & offers" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p id="newsletterMsg" class="feedback-msg"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="account">
+    <div class="container two-col">
+      <div class="info-card">
+        <h3>Member Account & Eco Preferences</h3>
+        <p><strong>Member:</strong> Aarav Sharma (Eco Tier: Silver Steward)</p>
+        <p><strong>Preferred Delivery:</strong> Plastic-Free Consolidated Parcel</p>
+        <div id="orderHistory">
+          <h4>Recent Orders</h4>
+          <p class="muted">No orders placed in this session yet.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Quick Checkout & Promo</h3>
+        <form id="checkoutForm" class="stack-form">
+          <label>Customer Name
+            <input type="text" id="custName" placeholder="Full name" required />
+          </label>
+          <label>Delivery Address
+            <input type="text" id="custAddress" placeholder="Street, city, PIN code" required />
+          </label>
+          <label>Promo Code (Try <code>GREEN10</code>)
+            <input type="text" id="promoCode" placeholder="Optional promo code" />
+          </label>
+          <button type="submit" class="btn btn-primary">Place Eco Order</button>
+        </form>
+        <p id="checkoutMsg" class="feedback-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Shopping Cart">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h3>Your Eco Bag</h3>
+        <button id="closeCartBtn" class="btn-icon" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+        <div class="summary-row"><span>Plastic Saved</span><strong id="cartPlastic">0 g</strong></div>
+        <button id="drawerCheckoutBtn" class="btn btn-primary full-width">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <p><strong>VerdantKart</strong> — Sustainable & Eco-Friendly E-Commerce Prototype</p>
+      <p>E-Commerce and Digital Business Project</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
